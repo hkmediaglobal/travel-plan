@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Al-Haram Travels | Umrah 2027 Demo — HK Media</title>
+  <title>Al-Haram Travels | Umrah 2027 — HK Media</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -100,20 +100,13 @@
     .dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; }
 
     .agency-head { text-align: center; margin-bottom: 16px; }
-
-    .agency-name {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 26px;
-      font-weight: 700;
-      color: #fff;
-    }
-
+    .agency-name { font-family: 'Cinzel', Georgia, serif; font-size: 26px; font-weight: 700; color: #fff; }
     .agency-sub { margin-top: 5px; font-size: 12.5px; color: rgba(247, 241, 242, 0.85); }
 
     .switcher {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
       padding: 4px;
       border-radius: 14px;
       background: rgba(12, 5, 8, 0.58);
@@ -123,11 +116,11 @@
     .switch-btn {
       border: none;
       background: transparent;
-      color: rgba(247, 241, 242, 0.8);
+      color: rgba(247, 241, 242, 0.82);
       font-family: inherit;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 10px 6px;
+      padding: 11px 10px;
       border-radius: 10px;
       cursor: pointer;
     }
@@ -145,7 +138,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 15px;
+      padding: 16px;
     }
 
     .section-title {
@@ -158,9 +151,10 @@
       text-transform: uppercase;
       color: var(--gold-soft);
       margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    /* Mobile Card Frame */
     .phone-frame {
       width: 100%;
       max-width: 400px;
@@ -193,7 +187,6 @@
       border-color: transparent; color: #fff;
     }
 
-    /* Full Funnel Layout */
     .funnel-banner {
       padding: 20px;
       border-radius: 18px;
@@ -207,7 +200,7 @@
     @media (max-width: 720px) { .funnel-banner { grid-template-columns: 1fr; } }
 
     .funnel-banner h2 { font-family: 'Cinzel', serif; font-size: 22px; color: #fff; margin-bottom: 6px; }
-    .funnel-banner p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .funnel-banner p { font-size: 13px; color: var(--muted); line-height: 1.55; }
 
     .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     @media (max-width: 720px) { .pkg-grid { grid-template-columns: 1fr; } }
@@ -261,6 +254,12 @@
     }
     .est-total { font-family: 'Cinzel', serif; font-size: 24px; color: #fff; font-weight: 700; }
 
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 720px) { .two-col { grid-template-columns: 1fr; } }
+
+    .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; color: var(--text); }
+    .bullet-list li::before { content: "✓ "; color: var(--gold); font-weight: 800; }
+
     .chart-table { width: 100%; border-collapse: collapse; font-size: 12px; }
     .chart-table th, .chart-table td {
       padding: 9px 10px; text-align: left; border-bottom: 1px solid rgba(217, 176, 102, 0.16);
@@ -268,23 +267,25 @@
     .chart-table th { color: var(--gold-soft); text-transform: uppercase; font-size: 10.5px; }
     .chart-table td { color: var(--muted); }
 
-    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 680px) { .compare-grid { grid-template-columns: 1fr; } }
-
-    .plan-box {
-      padding: 18px; border-radius: 16px;
-      background: rgba(14, 7, 10, 0.65); border: 1px solid rgba(217, 176, 102, 0.28);
+    .pricing-strip {
+      padding: 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(217, 176, 102, 0.14) 0%, rgba(92, 22, 40, 0.32) 100%);
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
     }
-    .plan-box.featured { border-color: var(--gold); background: rgba(92, 22, 40, 0.28); }
-    .plan-price { font-family: 'Cinzel', serif; font-size: 24px; color: var(--gold); margin: 6px 0 10px; }
-    .plan-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; color: var(--text); }
-    .plan-list li::before { content: "✓ "; color: var(--gold); font-weight: 800; }
+    .pricing-strip .amt { font-family: 'Cinzel', serif; font-size: 26px; font-weight: 700; color: var(--gold-soft); }
+    .pricing-strip p { font-size: 12.5px; color: var(--muted); margin-top: 4px; max-width: 560px; }
 
     .btn-gold, .btn-wa {
-      width: 100%; border: none; border-radius: 12px; padding: 12px;
+      border: none; border-radius: 12px; padding: 12px 18px;
       font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
     }
-    .btn-gold { background: linear-gradient(135deg, var(--gold) 0%, #c69948 100%); color: #18070c; }
+    .btn-gold { width: 100%; background: linear-gradient(135deg, var(--gold) 0%, #c69948 100%); color: #18070c; }
     .btn-wa { background: linear-gradient(135deg, var(--wa) 0%, var(--wa-dark) 100%); color: #fff; }
 
     .footer { text-align: center; font-size: 11px; color: var(--muted); padding: 4px 8px 12px; }
@@ -297,21 +298,20 @@
       <header class="hero">
         <div class="top-bar">
           <div class="brand-text">HK MEDIA</div>
-          <div class="status-pill"><span class="dot"></span>Ramadan 2027 Sprint</div>
+          <div class="status-pill"><span class="dot"></span>Ramadan 2027 Desk</div>
         </div>
         <div class="agency-head">
           <h1 class="agency-name">Al-Haram Travels</h1>
-          <p class="agency-sub">North Nazimabad, Karachi · Linked Card + Full Funnel Demo</p>
+          <p class="agency-sub">North Nazimabad, Karachi · Umrah Booking Experience</p>
         </div>
         <div class="switcher">
-          <button type="button" class="switch-btn active" id="tabCard" onclick="setTab('card')">Card + Calc (7k)</button>
-          <button type="button" class="switch-btn" id="tabFunnel" onclick="setTab('funnel')">Full Funnel (35k)</button>
-          <button type="button" class="switch-btn" id="tabPlans" onclick="setTab('plans')">7k vs 35k Plan</button>
+          <button type="button" class="switch-btn active" id="tabCard" onclick="setTab('card')">Travel Card</button>
+          <button type="button" class="switch-btn" id="tabFunnel" onclick="setTab('funnel')">Umrah Website</button>
         </div>
       </header>
 
       <main class="content">
-        <!-- TAB 1: MOBILE DIGITAL CARD + QUICK CALC (7K SOLO) -->
+        <!-- TAB 1: TRAVEL CARD + CALCULATOR -->
         <section class="view active" id="viewCard">
           <div class="phone-frame">
             <div class="card">
@@ -325,7 +325,7 @@
             <div class="card">
               <div class="section-title"><span>Quick Connect</span><span>+92 313 2532407</span></div>
               <div class="action-grid">
-                <a class="action-btn primary-wa" href="https://wa.me/923132532407?text=Assalam%20o%20Alaikum%2C%20I%20checked%20the%20Digital%20Card%20%2B%20Calculator%20demo." target="_blank" rel="noopener">
+                <a class="action-btn primary-wa" href="https://wa.me/923132532407?text=Assalam%20o%20Alaikum%2C%20I%20checked%20Al-Haram%20Travels%20card%20and%20want%20Umrah%20details." target="_blank" rel="noopener">
                   <span>💬</span><span>WhatsApp Desk</span>
                 </a>
                 <a class="action-btn" href="https://maps.google.com/?q=North+Nazimabad+Karachi" target="_blank" rel="noopener">
@@ -337,25 +337,25 @@
             </div>
 
             <div class="card">
-              <div class="section-title"><span>Instant Estimator</span><span id="cardTotal">PKR 0</span></div>
+              <div class="section-title"><span>Package Estimator</span><span id="cardTotal">PKR 0</span></div>
               <p style="font-size:12px;color:var(--muted);margin-bottom:10px;" id="cardMeta">2 Persons · 10 Nights · Economy Shuttle</p>
-              <button type="button" class="btn-gold" onclick="setTab('funnel')">Open Full Funnel &amp; Ads Preview →</button>
+              <button type="button" class="btn-gold" onclick="setTab('funnel')">Explore Full Umrah Website →</button>
             </div>
           </div>
         </section>
 
-        <!-- TAB 2: FULL ONE-PAGE FUNNEL + SYNCED CALCULATOR + CONTENT CHART (35K) -->
+        <!-- TAB 2: FULL UMRAH WEBSITE & GROWTH FUNNEL -->
         <section class="view" id="viewFunnel">
           <div class="funnel-banner">
             <div>
-              <h2>Ramadan 2027 Umrah Funnel</h2>
-              <p>Complete ad landing page linked to your digital card, Meta/TikTok pixel ready, with live seat calculator &amp; pre-filled WhatsApp booking.</p>
+              <h2>Ramadan 2027 Umrah Website</h2>
+              <p>Complete booking page built for Meta &amp; TikTok ad traffic, connected with your agency card, custom domain ready, and instant WhatsApp confirmation.</p>
             </div>
-            <button type="button" class="btn-wa" onclick="sendWhatsApp()">💬 Book Seat on WhatsApp</button>
+            <button type="button" class="btn-wa" onclick="sendWhatsApp()">💬 Lock Seat on WhatsApp</button>
           </div>
 
           <div class="card">
-            <div class="section-title"><span>1. Select Umrah Tier</span><span>Synced With Calculator</span></div>
+            <div class="section-title"><span>1. Umrah Package Tiers</span><span>Synced With Calculator</span></div>
             <div class="pkg-grid">
               <div class="pkg-card active" data-tier="Economy Shuttle" data-rate="14500" onclick="pickTier(this)">
                 <strong>Economy Shuttle</strong>
@@ -398,7 +398,7 @@
 
             <div class="estimate-box">
               <div>
-                <div class="section-title"><span>Live Lead Summary</span><span>+92 313 2532407</span></div>
+                <div class="section-title"><span>Passenger Quote</span><span>+92 313 2532407</span></div>
                 <div class="est-total" id="funnelTotal">PKR 0</div>
                 <p style="font-size:12px;color:var(--gold-soft);margin-top:6px;" id="funnelMeta">2 Pax · 10 Nights · Economy Shuttle</p>
               </div>
@@ -406,49 +406,49 @@
             </div>
           </div>
 
+          <div class="two-col">
+            <div class="card">
+              <div class="section-title"><span>Website &amp; Domain Setup</span><span>Separate Live Links</span></div>
+              <ul class="bullet-list">
+                <li><strong>Main Umrah Website:</strong> Dedicated ad landing page on your domain/subdomain for Meta &amp; TikTok campaigns.</li>
+                <li><strong>Travel Card Link:</strong> Separate mobile card + calculator link for WhatsApp sharing &amp; sales desk.</li>
+                <li><strong>Tracking Ready:</strong> Pixel events &amp; pre-filled WhatsApp lead capture.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="section-title"><span>Social Media &amp; Reels Management</span><span>Monthly Content</span></div>
+              <ul class="bullet-list">
+                <li><strong>Full-Month Reels &amp; Posts:</strong> Edited reels, carousels, and Ramadan offer creatives scheduled across IG, FB &amp; TikTok.</li>
+                <li><strong>Client Raw Input:</strong> Agency shares raw clips, hotel photos &amp; rate sheets; HK Media handles hooks, editing &amp; publishing.</li>
+                <li><strong>Content Chart:</strong> Weekly campaign calendar aligned with visa deadlines.</li>
+              </ul>
+            </div>
+          </div>
+
           <div class="card">
-            <div class="section-title"><span>Included in 35k Plan · Monthly Content Chart</span><span>Meta + TikTok + IG</span></div>
+            <div class="section-title"><span>Monthly Content &amp; Ads Chart</span><span>Ramadan Sprint</span></div>
             <table class="chart-table">
-              <thead><tr><th>Week</th><th>Focus</th><th>Deliverables</th></tr></thead>
+              <thead><tr><th>Week</th><th>Campaign Angle</th><th>Deliverables</th></tr></thead>
               <tbody>
-                <tr><td>Week 1</td><td>Hook &amp; Offer</td><td>3 Ad Creatives + Funnel Launch + 4 Reels</td></tr>
-                <tr><td>Week 2</td><td>Trust &amp; Visa</td><td>Document Checklist Carousel + 4 Reels</td></tr>
-                <tr><td>Week 3</td><td>Family Seats</td><td>Retargeting Ad + 4 Story/Reel Sets</td></tr>
-                <tr><td>Week 4</td><td>Urgency Close</td><td>Last-Slot Countdown Ad + 4 Reels</td></tr>
+                <tr><td>Week 1</td><td>Early Seat Hook</td><td>Ad creatives + website launch + 4 edited reels</td></tr>
+                <tr><td>Week 2</td><td>Visa &amp; Trust Proof</td><td>Document checklist posts + 4 edited reels</td></tr>
+                <tr><td>Week 3</td><td>Family &amp; Group Packages</td><td>Retargeting ads + 4 reels &amp; story sets</td></tr>
+                <tr><td>Week 4</td><td>Final Quota Urgency</td><td>Closing countdown ads + 4 edited reels</td></tr>
               </tbody>
             </table>
           </div>
-        </section>
 
-        <!-- TAB 3: 7K VS 35K PITCH COMPARISON -->
-        <section class="view" id="viewPlans">
-          <div class="compare-grid">
-            <div class="plan-box">
-              <div class="section-title"><span>Solo Entry</span><span>Starter</span></div>
-              <h3 style="font-size:18px;">Card + Calculator</h3>
-              <div class="plan-price">PKR 7,000</div>
-              <ul class="plan-list">
-                <li>Mobile-first Digital Agency Card</li>
-                <li>Live Umrah Date/Pax Calculator</li>
-                <li>Pre-filled WhatsApp Inquiry Link</li>
-                <li>No Ads / No Content Chart</li>
-              </ul>
+          <div class="pricing-strip">
+            <div>
+              <div class="section-title" style="margin-bottom:4px;"><span>Complete Growth Package</span></div>
+              <div class="amt">PKR 35,000</div>
+              <p>Includes Full Umrah Website + Linked Travel Card + Ads Setup &amp; Management + Creatives + Full-Month Reels &amp; Content Chart. (Standalone Travel Card + Calculator link is available separately at PKR 7,000.)</p>
             </div>
-            <div class="plan-box featured">
-              <div class="section-title"><span>Full Growth Sprint</span><span>Recommended</span></div>
-              <h3 style="font-size:18px;">Linked Funnel + Ads + SM</h3>
-              <div class="plan-price">PKR 35,000</div>
-              <ul class="plan-list">
-                <li>Everything in PKR 7k Card + Calculator</li>
-                <li>Full One-Page Umrah Funnel (Domain Ready)</li>
-                <li>Meta &amp; TikTok Ads Setup + Management</li>
-                <li>Ad Creatives + Social Media Content Chart</li>
-              </ul>
-            </div>
+            <button type="button" class="btn-wa" onclick="sendWhatsApp()">Request Setup on WhatsApp</button>
           </div>
         </section>
 
-        <div class="footer">Built by <strong>HK Media</strong> · Linked Card &amp; Funnel Demo</div>
+        <div class="footer">Built by <strong>HK Media</strong> · Umrah Digital Desk</div>
       </main>
     </div>
   </div>
@@ -457,12 +457,12 @@
     let pax = 2, tier = "Economy Shuttle", rate = 14500, nights = 10, total = 0;
 
     function setTab(tab) {
-      const shell = document.getElementById("shell");
-      shell.classList.toggle("wide", tab === "funnel" || tab === "plans");
-      ["card", "funnel", "plans"].forEach(t => {
-        document.getElementById("view" + t[0].toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
-        document.getElementById("tab" + t[0].toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
-      });
+      const isFunnel = tab === "funnel";
+      document.getElementById("shell").classList.toggle("wide", isFunnel);
+      document.getElementById("viewCard").classList.toggle("active", !isFunnel);
+      document.getElementById("viewFunnel").classList.toggle("active", isFunnel);
+      document.getElementById("tabCard").classList.toggle("active", !isFunnel);
+      document.getElementById("tabFunnel").classList.toggle("active", isFunnel);
       calc();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
