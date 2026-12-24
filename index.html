@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Al-Haram Travels | Umrah 2027 Desk — HK Media</title>
+  <title>Al-Haram Travels | Umrah 2027 Demo — HK Media</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -23,11 +23,7 @@
       --wa-dark: #15803d;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       width: 100%;
@@ -43,13 +39,13 @@
     .page-wrap {
       width: 100%;
       min-height: 100vh;
-      padding: 20px 14px 36px;
+      padding: 18px 12px 40px;
       display: flex;
       justify-content: center;
       align-items: flex-start;
     }
 
-    .app {
+    .shell {
       width: 100%;
       max-width: 440px;
       background: var(--bg-panel);
@@ -57,14 +53,16 @@
       border-radius: 24px;
       overflow: hidden;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      transition: max-width 0.25s ease;
     }
 
-    /* Hero */
+    .shell.wide { max-width: 920px; }
+
     .hero {
-      padding: 20px 18px 22px;
+      padding: 18px 20px 20px;
       background:
         radial-gradient(circle at 85% 15%, rgba(217, 176, 102, 0.16), transparent 45%),
-        linear-gradient(160deg, var(--burgundy-glow) 0%, var(--burgundy) 55%, #280912 100%);
+        linear-gradient(160deg, var(--burgundy-glow) 0%, var(--burgundy) 58%, #280912 100%);
       border-bottom: 1px solid var(--border);
     }
 
@@ -73,7 +71,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
     }
 
     .brand-text {
@@ -83,7 +82,6 @@
       letter-spacing: 2.4px;
       color: var(--gold-soft);
       text-transform: uppercase;
-      white-space: nowrap;
     }
 
     .status-pill {
@@ -97,82 +95,41 @@
       color: var(--gold-soft);
       background: rgba(14, 7, 10, 0.45);
       border: 1px solid rgba(217, 176, 102, 0.35);
-      white-space: nowrap;
     }
 
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #4ade80;
-      flex-shrink: 0;
-    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; }
 
-    .agency-head {
-      text-align: center;
-      margin-bottom: 18px;
-    }
+    .agency-head { text-align: center; margin-bottom: 16px; }
 
     .agency-name {
       font-family: 'Cinzel', Georgia, serif;
-      font-size: 27px;
+      font-size: 26px;
       font-weight: 700;
-      line-height: 1.2;
       color: #fff;
-      letter-spacing: 0.4px;
     }
 
-    .agency-sub {
-      margin-top: 6px;
-      font-size: 12.5px;
-      color: rgba(247, 241, 242, 0.85);
-    }
+    .agency-sub { margin-top: 5px; font-size: 12.5px; color: rgba(247, 241, 242, 0.85); }
 
-    .badges {
-      margin-top: 11px;
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .badge {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, var(--gold) 0%, #b78939 100%);
-      color: #19090e;
-    }
-
-    .badge-ghost {
-      background: rgba(14, 7, 10, 0.38);
-      color: var(--gold-soft);
-      border: 1px solid rgba(217, 176, 102, 0.35);
-    }
-
-    /* Switcher */
     .switcher {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
       padding: 4px;
       border-radius: 14px;
-      background: rgba(12, 5, 8, 0.55);
+      background: rgba(12, 5, 8, 0.58);
       border: 1px solid rgba(217, 176, 102, 0.22);
     }
 
     .switch-btn {
       border: none;
       background: transparent;
-      color: rgba(247, 241, 242, 0.78);
+      color: rgba(247, 241, 242, 0.8);
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 10px 8px;
+      padding: 10px 6px;
       border-radius: 10px;
       cursor: pointer;
-      transition: 0.2s ease;
     }
 
     .switch-btn.active {
@@ -180,29 +137,15 @@
       color: #18070c;
     }
 
-    /* Main */
-    .content {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .view {
-      display: none;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .view.active {
-      display: flex;
-    }
+    .content { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .view { display: none; flex-direction: column; gap: 14px; }
+    .view.active { display: flex; }
 
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 14px;
+      padding: 15px;
     }
 
     .section-title {
@@ -217,608 +160,365 @@
       margin-bottom: 10px;
     }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      text-align: center;
+    /* Mobile Card Frame */
+    .phone-frame {
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
     .stat-box {
       background: rgba(14, 7, 10, 0.55);
       border: 1px solid rgba(217, 176, 102, 0.2);
       border-radius: 12px;
-      padding: 11px 6px;
+      padding: 10px 6px;
     }
+    .stat-val { font-size: 15px; font-weight: 800; color: var(--gold); }
+    .stat-lbl { margin-top: 2px; font-size: 10.5px; color: var(--muted); font-weight: 600; }
 
-    .stat-val {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--gold);
-    }
-
-    .stat-lbl {
-      margin-top: 3px;
-      font-size: 10.5px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .action-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-    }
-
+    .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
     .action-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 6px;
-      min-height: 74px;
-      padding: 12px 10px;
-      border-radius: 14px;
-      text-decoration: none;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      line-height: 1.25;
-      color: var(--text);
-      background: rgba(14, 7, 10, 0.55);
-      border: 1px solid rgba(217, 176, 102, 0.26);
-      cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 5px; min-height: 70px; padding: 11px 8px; border-radius: 13px;
+      text-decoration: none; font-family: inherit; font-size: 12px; font-weight: 700;
+      color: var(--text); background: rgba(14, 7, 10, 0.55);
+      border: 1px solid rgba(217, 176, 102, 0.26); cursor: pointer;
     }
-
     .action-btn.primary-wa {
       background: linear-gradient(135deg, var(--wa) 0%, var(--wa-dark) 100%);
-      border-color: transparent;
-      color: #fff;
+      border-color: transparent; color: #fff;
     }
 
-    .action-icon {
-      font-size: 18px;
-      line-height: 1;
-    }
-
-    .acc-btn {
-      width: 100%;
-      background: none;
-      border: none;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      display: flex;
+    /* Full Funnel Layout */
+    .funnel-banner {
+      padding: 20px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(124, 31, 55, 0.55) 0%, rgba(20, 8, 13, 0.92) 100%);
+      border: 1px solid rgba(217, 176, 102, 0.4);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 14px;
       align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      text-align: left;
     }
+    @media (max-width: 720px) { .funnel-banner { grid-template-columns: 1fr; } }
 
-    .acc-body {
-      display: none;
-      margin-top: 11px;
-      padding-top: 11px;
-      border-top: 1px dashed rgba(217, 176, 102, 0.25);
-    }
+    .funnel-banner h2 { font-family: 'Cinzel', serif; font-size: 22px; color: #fff; margin-bottom: 6px; }
+    .funnel-banner p { font-size: 13px; color: var(--muted); line-height: 1.5; }
 
-    .acc-body.open {
-      display: block;
-    }
+    .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 720px) { .pkg-grid { grid-template-columns: 1fr; } }
 
-    .check-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    .check-list li::before {
-      content: "✓ ";
-      color: var(--gold);
-      font-weight: 800;
-      margin-right: 4px;
-    }
-
-    .cta-switch {
-      width: 100%;
-      border: 1px solid rgba(217, 176, 102, 0.45);
-      border-radius: 14px;
+    .pkg-card {
       padding: 14px;
-      background: linear-gradient(135deg, var(--burgundy-glow) 0%, var(--burgundy) 100%);
-      color: #fff;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 800;
+      border-radius: 14px;
+      background: rgba(14, 7, 10, 0.58);
+      border: 1px solid rgba(217, 176, 102, 0.24);
       cursor: pointer;
     }
+    .pkg-card.active { border-color: var(--gold); background: rgba(217, 176, 102, 0.14); }
+    .pkg-card strong { display: block; font-size: 14px; color: #fff; }
+    .pkg-card .price { font-size: 13px; font-weight: 800; color: var(--gold); margin: 4px 0; }
+    .pkg-card span { font-size: 11.5px; color: var(--muted); display: block; }
 
-    /* Funnel */
-    .field-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-    }
+    .calc-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 14px; }
+    @media (max-width: 760px) { .calc-grid { grid-template-columns: 1fr; } }
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .field label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 10px; }
+    .field label { display: block; font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
     .field input[type="date"] {
-      width: 100%;
-      border: 1px solid rgba(217, 176, 102, 0.28);
-      background: rgba(14, 7, 10, 0.7);
-      color: var(--text);
-      border-radius: 11px;
-      padding: 10px 9px;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
-      color-scheme: dark;
+      width: 100%; border: 1px solid rgba(217, 176, 102, 0.28);
+      background: rgba(14, 7, 10, 0.7); color: var(--text);
+      border-radius: 10px; padding: 9px; font-family: inherit; font-size: 12px; color-scheme: dark;
     }
 
-    .nights-pill {
-      margin-top: 10px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      background: rgba(217, 176, 102, 0.12);
-      border: 1px solid rgba(217, 176, 102, 0.3);
-      color: var(--gold-soft);
-      font-size: 12px;
-      font-weight: 700;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .pill-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
-    }
-
+    .pill-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
     .pax-btn {
-      border: 1px solid rgba(217, 176, 102, 0.25);
-      background: rgba(14, 7, 10, 0.55);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 10px 4px;
-      border-radius: 10px;
-      cursor: pointer;
+      border: 1px solid rgba(217, 176, 102, 0.25); background: rgba(14, 7, 10, 0.55);
+      color: var(--text); font-family: inherit; font-size: 11.5px; font-weight: 700;
+      padding: 9px 4px; border-radius: 9px; cursor: pointer;
     }
+    .pax-btn.active { background: var(--gold); color: #18070c; border-color: transparent; }
 
-    .pax-btn.active {
-      background: linear-gradient(135deg, var(--gold) 0%, #c69948 100%);
-      color: #18070c;
-      border-color: transparent;
-    }
-
-    .tier-list, .addon-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .tier-opt {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(217, 176, 102, 0.22);
-      background: rgba(14, 7, 10, 0.55);
-      cursor: pointer;
-    }
-
-    .tier-opt.active {
-      border-color: var(--gold);
-      background: rgba(217, 176, 102, 0.14);
-    }
-
-    .tier-info strong {
-      display: block;
-      font-size: 13px;
-      color: #fff;
-    }
-
-    .tier-info span {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .tier-price {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--gold-soft);
-      text-align: right;
-      white-space: nowrap;
-    }
-
+    .addon-list { display: flex; flex-direction: column; gap: 7px; }
     .addon-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(217, 176, 102, 0.2);
-      background: rgba(14, 7, 10, 0.55);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 11px; border-radius: 10px;
+      border: 1px solid rgba(217, 176, 102, 0.2); background: rgba(14, 7, 10, 0.55);
+      font-size: 12px; font-weight: 600; cursor: pointer;
     }
-
-    .addon-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .addon-item input {
-      width: 17px;
-      height: 17px;
-      accent-color: var(--gold);
-    }
-
-    .addon-cost {
-      color: var(--gold);
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
+    .addon-item input { accent-color: var(--gold); margin-right: 7px; }
+    .addon-cost { color: var(--gold); font-weight: 700; }
 
     .estimate-box {
-      padding: 16px;
-      border-radius: 18px;
+      padding: 16px; border-radius: 16px;
       background: linear-gradient(150deg, #3c0e1b 0%, #1b070d 100%);
       border: 1px solid rgba(217, 176, 102, 0.45);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
     }
+    .est-total { font-family: 'Cinzel', serif; font-size: 24px; color: #fff; font-weight: 700; }
 
-    .est-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
+    .chart-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .chart-table th, .chart-table td {
+      padding: 9px 10px; text-align: left; border-bottom: 1px solid rgba(217, 176, 102, 0.16);
     }
+    .chart-table th { color: var(--gold-soft); text-transform: uppercase; font-size: 10.5px; }
+    .chart-table td { color: var(--muted); }
 
-    .est-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--gold-soft);
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-    }
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 680px) { .compare-grid { grid-template-columns: 1fr; } }
 
-    .est-total {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 23px;
-      font-weight: 700;
-      color: #fff;
+    .plan-box {
+      padding: 18px; border-radius: 16px;
+      background: rgba(14, 7, 10, 0.65); border: 1px solid rgba(217, 176, 102, 0.28);
     }
+    .plan-box.featured { border-color: var(--gold); background: rgba(92, 22, 40, 0.28); }
+    .plan-price { font-family: 'Cinzel', serif; font-size: 24px; color: var(--gold); margin: 6px 0 10px; }
+    .plan-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; color: var(--text); }
+    .plan-list li::before { content: "✓ "; color: var(--gold); font-weight: 800; }
 
-    .est-sub {
-      margin: 5px 0 13px;
-      font-size: 11.5px;
-      color: var(--muted);
+    .btn-gold, .btn-wa {
+      width: 100%; border: none; border-radius: 12px; padding: 12px;
+      font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
     }
+    .btn-gold { background: linear-gradient(135deg, var(--gold) 0%, #c69948 100%); color: #18070c; }
+    .btn-wa { background: linear-gradient(135deg, var(--wa) 0%, var(--wa-dark) 100%); color: #fff; }
 
-    .wa-submit {
-      width: 100%;
-      border: none;
-      border-radius: 12px;
-      padding: 13px;
-      background: linear-gradient(135deg, var(--wa) 0%, var(--wa-dark) 100%);
-      color: #fff;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .footer {
-      text-align: center;
-      font-size: 11px;
-      color: var(--muted);
-      padding: 4px 8px 10px;
-    }
-
-    .footer strong {
-      color: var(--gold-soft);
-    }
+    .footer { text-align: center; font-size: 11px; color: var(--muted); padding: 4px 8px 12px; }
+    .footer strong { color: var(--gold-soft); }
   </style>
 </head>
 <body>
   <div class="page-wrap">
-    <div class="app">
+    <div class="shell" id="shell">
       <header class="hero">
         <div class="top-bar">
           <div class="brand-text">HK MEDIA</div>
-          <div class="status-pill"><span class="dot"></span>Ramadan 2027 Open</div>
+          <div class="status-pill"><span class="dot"></span>Ramadan 2027 Sprint</div>
         </div>
-
         <div class="agency-head">
           <h1 class="agency-name">Al-Haram Travels</h1>
-          <p class="agency-sub">North Nazimabad, Karachi · Umrah Desk</p>
-          <div class="badges">
-            <span class="badge">DTS &amp; IATA Verified</span>
-            <span class="badge badge-ghost">Direct Saudi Visa</span>
-          </div>
+          <p class="agency-sub">North Nazimabad, Karachi · Linked Card + Full Funnel Demo</p>
         </div>
-
         <div class="switcher">
-          <button type="button" class="switch-btn active" id="tabCard" onclick="switchView('card')">Digital Card</button>
-          <button type="button" class="switch-btn" id="tabFunnel" onclick="switchView('funnel')">Umrah Calculator</button>
+          <button type="button" class="switch-btn active" id="tabCard" onclick="setTab('card')">Card + Calc (7k)</button>
+          <button type="button" class="switch-btn" id="tabFunnel" onclick="setTab('funnel')">Full Funnel (35k)</button>
+          <button type="button" class="switch-btn" id="tabPlans" onclick="setTab('plans')">7k vs 35k Plan</button>
         </div>
       </header>
 
       <main class="content">
+        <!-- TAB 1: MOBILE DIGITAL CARD + QUICK CALC (7K SOLO) -->
         <section class="view active" id="viewCard">
+          <div class="phone-frame">
+            <div class="card">
+              <div class="stats-grid">
+                <div class="stat-box"><div class="stat-val">12+ Yrs</div><div class="stat-lbl">Experience</div></div>
+                <div class="stat-box"><div class="stat-val">98%</div><div class="stat-lbl">Visa Ratio</div></div>
+                <div class="stat-box"><div class="stat-val">24/7</div><div class="stat-lbl">KSA Desk</div></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-title"><span>Quick Connect</span><span>+92 313 2532407</span></div>
+              <div class="action-grid">
+                <a class="action-btn primary-wa" href="https://wa.me/923132532407?text=Assalam%20o%20Alaikum%2C%20I%20checked%20the%20Digital%20Card%20%2B%20Calculator%20demo." target="_blank" rel="noopener">
+                  <span>💬</span><span>WhatsApp Desk</span>
+                </a>
+                <a class="action-btn" href="https://maps.google.com/?q=North+Nazimabad+Karachi" target="_blank" rel="noopener">
+                  <span>📍</span><span>Office Map</span>
+                </a>
+                <a class="action-btn" href="tel:+923132532407"><span>📞</span><span>Call Now</span></a>
+                <button type="button" class="action-btn" onclick="saveContact()"><span>💾</span><span>Save Contact</span></button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-title"><span>Instant Estimator</span><span id="cardTotal">PKR 0</span></div>
+              <p style="font-size:12px;color:var(--muted);margin-bottom:10px;" id="cardMeta">2 Persons · 10 Nights · Economy Shuttle</p>
+              <button type="button" class="btn-gold" onclick="setTab('funnel')">Open Full Funnel &amp; Ads Preview →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: FULL ONE-PAGE FUNNEL + SYNCED CALCULATOR + CONTENT CHART (35K) -->
+        <section class="view" id="viewFunnel">
+          <div class="funnel-banner">
+            <div>
+              <h2>Ramadan 2027 Umrah Funnel</h2>
+              <p>Complete ad landing page linked to your digital card, Meta/TikTok pixel ready, with live seat calculator &amp; pre-filled WhatsApp booking.</p>
+            </div>
+            <button type="button" class="btn-wa" onclick="sendWhatsApp()">💬 Book Seat on WhatsApp</button>
+          </div>
+
           <div class="card">
-            <div class="stats-grid">
-              <div class="stat-box"><div class="stat-val">12+ Yrs</div><div class="stat-lbl">Experience</div></div>
-              <div class="stat-box"><div class="stat-val">98%</div><div class="stat-lbl">Visa Approval</div></div>
-              <div class="stat-box"><div class="stat-val">24/7</div><div class="stat-lbl">KSA Support</div></div>
+            <div class="section-title"><span>1. Select Umrah Tier</span><span>Synced With Calculator</span></div>
+            <div class="pkg-grid">
+              <div class="pkg-card active" data-tier="Economy Shuttle" data-rate="14500" onclick="pickTier(this)">
+                <strong>Economy Shuttle</strong>
+                <div class="price">PKR 14,500 / night</div>
+                <span>Clean hotel + 24/7 Haram shuttle</span>
+              </div>
+              <div class="pkg-card" data-tier="3-Star Comfort" data-rate="21000" onclick="pickTier(this)">
+                <strong>3-Star Comfort</strong>
+                <div class="price">PKR 21,000 / night</div>
+                <span>Walking distance · breakfast option</span>
+              </div>
+              <div class="pkg-card" data-tier="5-Star Haram View" data-rate="42000" onclick="pickTier(this)">
+                <strong>5-Star Haram View</strong>
+                <div class="price">PKR 42,000 / night</div>
+                <span>Clock Tower / courtyard view</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-grid">
+            <div class="card">
+              <div class="section-title"><span>2. Dates, Pax &amp; Add-ons</span><span id="nightsBadge">10 Nights</span></div>
+              <div class="field-row">
+                <div class="field"><label for="ci">Check-in</label><input type="date" id="ci" value="2027-02-10" onchange="calc()" /></div>
+                <div class="field"><label for="co">Check-out</label><input type="date" id="co" value="2027-02-20" onchange="calc()" /></div>
+              </div>
+              <div class="pill-row">
+                <button type="button" class="pax-btn" data-pax="1" onclick="setPax(1)">1 Pax</button>
+                <button type="button" class="pax-btn active" data-pax="2" onclick="setPax(2)">2 Pax</button>
+                <button type="button" class="pax-btn" data-pax="4" onclick="setPax(4)">4 Family</button>
+                <button type="button" class="pax-btn" data-pax="6" onclick="setPax(6)">6+ Group</button>
+              </div>
+              <div class="addon-list">
+                <label class="addon-item"><span><input type="checkbox" class="addon" value="Visa Processing" data-price="48000" checked onchange="calc()" />Umrah Visa Processing</span><span class="addon-cost">+48,000</span></label>
+                <label class="addon-item"><span><input type="checkbox" class="addon" value="Return Air Ticket" data-price="165000" checked onchange="calc()" />Return Air Ticket (KHI)</span><span class="addon-cost">+165,000</span></label>
+                <label class="addon-item"><span><input type="checkbox" class="addon" value="Ziyarat Tour" data-price="12000" onchange="calc()" />Makkah &amp; Madinah Ziyarat</span><span class="addon-cost">+12,000</span></label>
+                <label class="addon-item"><span><input type="checkbox" class="addon" value="Private GMC Transfer" data-price="25000" onchange="calc()" />Private GMC Transfer</span><span class="addon-cost">+25,000</span></label>
+              </div>
+            </div>
+
+            <div class="estimate-box">
+              <div>
+                <div class="section-title"><span>Live Lead Summary</span><span>+92 313 2532407</span></div>
+                <div class="est-total" id="funnelTotal">PKR 0</div>
+                <p style="font-size:12px;color:var(--gold-soft);margin-top:6px;" id="funnelMeta">2 Pax · 10 Nights · Economy Shuttle</p>
+              </div>
+              <button type="button" class="btn-wa" onclick="sendWhatsApp()">💬 Lock Seat on WhatsApp</button>
             </div>
           </div>
 
           <div class="card">
-            <div class="section-title">
-              <span>Quick Connect</span>
-              <span style="color:var(--muted);font-weight:600;">+92 313 2532407</span>
-            </div>
-            <div class="action-grid">
-              <a class="action-btn primary-wa" href="https://wa.me/923132532407?text=Assalam%20o%20Alaikum%2C%20I%20saw%20your%20Digital%20Card.%20Please%20share%20Ramadan%202027%20Umrah%20details." target="_blank" rel="noopener">
-                <span class="action-icon">💬</span>
-                <span>WhatsApp Desk</span>
-              </a>
-              <a class="action-btn" href="https://maps.google.com/?q=North+Nazimabad+Karachi" target="_blank" rel="noopener">
-                <span class="action-icon">📍</span>
-                <span>Office Location</span>
-              </a>
-              <a class="action-btn" href="tel:+923132532407">
-                <span class="action-icon">📞</span>
-                <span>Call Now</span>
-              </a>
-              <button type="button" class="action-btn" onclick="saveContact()">
-                <span class="action-icon">💾</span>
-                <span>Save Contact</span>
-              </button>
-            </div>
+            <div class="section-title"><span>Included in 35k Plan · Monthly Content Chart</span><span>Meta + TikTok + IG</span></div>
+            <table class="chart-table">
+              <thead><tr><th>Week</th><th>Focus</th><th>Deliverables</th></tr></thead>
+              <tbody>
+                <tr><td>Week 1</td><td>Hook &amp; Offer</td><td>3 Ad Creatives + Funnel Launch + 4 Reels</td></tr>
+                <tr><td>Week 2</td><td>Trust &amp; Visa</td><td>Document Checklist Carousel + 4 Reels</td></tr>
+                <tr><td>Week 3</td><td>Family Seats</td><td>Retargeting Ad + 4 Story/Reel Sets</td></tr>
+                <tr><td>Week 4</td><td>Urgency Close</td><td>Last-Slot Countdown Ad + 4 Reels</td></tr>
+              </tbody>
+            </table>
           </div>
+        </section>
 
-          <div class="card">
-            <button type="button" class="acc-btn" onclick="toggleAcc()">
-              <span>📋 Required Umrah Visa Documents</span>
-              <span id="accIcon">+</span>
-            </button>
-            <div class="acc-body" id="accBody">
-              <ul class="check-list">
-                <li>Original passport (valid for 8+ months)</li>
-                <li>2 passport-size photos (white background)</li>
-                <li>Valid CNIC copy / B-Form for children</li>
-                <li>Confirmed return ticket &amp; hotel voucher</li>
+        <!-- TAB 3: 7K VS 35K PITCH COMPARISON -->
+        <section class="view" id="viewPlans">
+          <div class="compare-grid">
+            <div class="plan-box">
+              <div class="section-title"><span>Solo Entry</span><span>Starter</span></div>
+              <h3 style="font-size:18px;">Card + Calculator</h3>
+              <div class="plan-price">PKR 7,000</div>
+              <ul class="plan-list">
+                <li>Mobile-first Digital Agency Card</li>
+                <li>Live Umrah Date/Pax Calculator</li>
+                <li>Pre-filled WhatsApp Inquiry Link</li>
+                <li>No Ads / No Content Chart</li>
+              </ul>
+            </div>
+            <div class="plan-box featured">
+              <div class="section-title"><span>Full Growth Sprint</span><span>Recommended</span></div>
+              <h3 style="font-size:18px;">Linked Funnel + Ads + SM</h3>
+              <div class="plan-price">PKR 35,000</div>
+              <ul class="plan-list">
+                <li>Everything in PKR 7k Card + Calculator</li>
+                <li>Full One-Page Umrah Funnel (Domain Ready)</li>
+                <li>Meta &amp; TikTok Ads Setup + Management</li>
+                <li>Ad Creatives + Social Media Content Chart</li>
               </ul>
             </div>
           </div>
-
-          <button type="button" class="cta-switch" onclick="switchView('funnel')">
-            Calculate My Umrah Package →
-          </button>
         </section>
 
-        <section class="view" id="viewFunnel">
-          <div class="card">
-            <div class="section-title">1. Travel Dates</div>
-            <div class="field-row">
-              <div class="field">
-                <label for="checkIn">Check-in</label>
-                <input type="date" id="checkIn" onchange="calculateTotal()" />
-              </div>
-              <div class="field">
-                <label for="checkOut">Check-out</label>
-                <input type="date" id="checkOut" onchange="calculateTotal()" />
-              </div>
-            </div>
-            <div class="nights-pill">
-              <span>Selected Stay Duration</span>
-              <span id="nightsText">10 Nights</span>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="section-title">2. Passengers</div>
-            <div class="pill-row">
-              <button type="button" class="pax-btn" data-pax="1" onclick="setPax(1)">1 Person</button>
-              <button type="button" class="pax-btn active" data-pax="2" onclick="setPax(2)">2 Persons</button>
-              <button type="button" class="pax-btn" data-pax="4" onclick="setPax(4)">4 Family</button>
-              <button type="button" class="pax-btn" data-pax="6" onclick="setPax(6)">6+ Group</button>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="section-title">3. Package Tier (Per Person)</div>
-            <div class="tier-list">
-              <div class="tier-opt active" data-tier="Economy Shuttle" data-rate="14500" onclick="selectTier(this)">
-                <div class="tier-info">
-                  <strong>Economy Shuttle</strong>
-                  <span>Clean hotel + 24/7 shuttle to Haram</span>
-                </div>
-                <div class="tier-price">PKR 14,500<br><span style="font-size:10px;color:var(--muted);font-weight:500;">/ night</span></div>
-              </div>
-              <div class="tier-opt" data-tier="3-Star Comfort" data-rate="21000" onclick="selectTier(this)">
-                <div class="tier-info">
-                  <strong>3-Star Comfort</strong>
-                  <span>Walking distance · breakfast option</span>
-                </div>
-                <div class="tier-price">PKR 21,000<br><span style="font-size:10px;color:var(--muted);font-weight:500;">/ night</span></div>
-              </div>
-              <div class="tier-opt" data-tier="5-Star Haram View" data-rate="42000" onclick="selectTier(this)">
-                <div class="tier-info">
-                  <strong>5-Star Haram View</strong>
-                  <span>Clock Tower / courtyard steps away</span>
-                </div>
-                <div class="tier-price">PKR 42,000<br><span style="font-size:10px;color:var(--muted);font-weight:500;">/ night</span></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="section-title">4. Add-ons (Per Person)</div>
-            <div class="addon-list">
-              <label class="addon-item">
-                <span class="addon-left">
-                  <input type="checkbox" class="addon-cb" value="Visa Processing" data-price="48000" checked onchange="calculateTotal()" />
-                  Umrah Visa Processing
-                </span>
-                <span class="addon-cost">+48,000</span>
-              </label>
-              <label class="addon-item">
-                <span class="addon-left">
-                  <input type="checkbox" class="addon-cb" value="Return Air Ticket" data-price="165000" checked onchange="calculateTotal()" />
-                  Return Air Ticket (KHI)
-                </span>
-                <span class="addon-cost">+165,000</span>
-              </label>
-              <label class="addon-item">
-                <span class="addon-left">
-                  <input type="checkbox" class="addon-cb" value="Ziyarat Tour" data-price="12000" onchange="calculateTotal()" />
-                  Makkah &amp; Madinah Ziyarat
-                </span>
-                <span class="addon-cost">+12,000</span>
-              </label>
-              <label class="addon-item">
-                <span class="addon-left">
-                  <input type="checkbox" class="addon-cb" value="Private Transport" data-price="25000" onchange="calculateTotal()" />
-                  Private GMC / Car Transfer
-                </span>
-                <span class="addon-cost">+25,000</span>
-              </label>
-            </div>
-          </div>
-
-          <div class="estimate-box">
-            <div class="est-row">
-              <span class="est-label">Estimated Total</span>
-              <span class="est-total" id="totalDisplay">PKR 0</span>
-            </div>
-            <div class="est-sub" id="summaryLine">2 Persons · 10 Nights · Economy Shuttle</div>
-            <button type="button" class="wa-submit" onclick="sendWhatsApp()">💬 Lock Seat on WhatsApp</button>
-          </div>
-        </section>
-
-        <div class="footer">Built by <strong>HK Media</strong> · Umrah Digital Desk</div>
+        <div class="footer">Built by <strong>HK Media</strong> · Linked Card &amp; Funnel Demo</div>
       </main>
     </div>
   </div>
 
   <script>
-    let selectedPax = 2;
-    let selectedTier = "Economy Shuttle";
-    let selectedRate = 14500;
-    let currentNights = 10;
-    let currentTotal = 0;
+    let pax = 2, tier = "Economy Shuttle", rate = 14500, nights = 10, total = 0;
 
-    const ciInput = document.getElementById("checkIn");
-    const coInput = document.getElementById("checkOut");
-    ciInput.value = "2027-02-10";
-    coInput.value = "2027-02-20";
-
-    function switchView(view) {
-      const isCard = view === "card";
-      document.getElementById("viewCard").classList.toggle("active", isCard);
-      document.getElementById("viewFunnel").classList.toggle("active", !isCard);
-      document.getElementById("tabCard").classList.toggle("active", isCard);
-      document.getElementById("tabFunnel").classList.toggle("active", !isCard);
-      if (!isCard) calculateTotal();
+    function setTab(tab) {
+      const shell = document.getElementById("shell");
+      shell.classList.toggle("wide", tab === "funnel" || tab === "plans");
+      ["card", "funnel", "plans"].forEach(t => {
+        document.getElementById("view" + t[0].toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
+        document.getElementById("tab" + t[0].toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
+      });
+      calc();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function toggleAcc() {
-      const body = document.getElementById("accBody");
-      const open = body.classList.toggle("open");
-      document.getElementById("accIcon").textContent = open ? "−" : "+";
+    function setPax(n) {
+      pax = n;
+      document.querySelectorAll(".pax-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.pax) === n));
+      calc();
     }
 
-    function setPax(num) {
-      selectedPax = num;
-      document.querySelectorAll(".pax-btn").forEach(btn => {
-        btn.classList.toggle("active", Number(btn.dataset.pax) === num);
-      });
-      calculateTotal();
-    }
-
-    function selectTier(el) {
-      document.querySelectorAll(".tier-opt").forEach(t => t.classList.remove("active"));
+    function pickTier(el) {
+      document.querySelectorAll(".pkg-card").forEach(c => c.classList.remove("active"));
       el.classList.add("active");
-      selectedTier = el.dataset.tier;
-      selectedRate = Number(el.dataset.rate);
-      calculateTotal();
+      tier = el.dataset.tier;
+      rate = Number(el.dataset.rate);
+      calc();
     }
 
-    function calculateTotal() {
-      const diff = Math.round((new Date(coInput.value) - new Date(ciInput.value)) / 86400000);
-      currentNights = isNaN(diff) || diff < 1 ? 1 : diff;
-      document.getElementById("nightsText").textContent = currentNights + (currentNights === 1 ? " Night" : " Nights");
-
-      let addonsPerPerson = 0;
-      document.querySelectorAll(".addon-cb:checked").forEach(cb => {
-        addonsPerPerson += Number(cb.dataset.price);
-      });
-
-      currentTotal = ((selectedRate * currentNights) + addonsPerPerson) * selectedPax;
-      document.getElementById("totalDisplay").textContent = "PKR " + currentTotal.toLocaleString("en-PK");
-      document.getElementById("summaryLine").textContent = `${selectedPax} Person${selectedPax > 1 ? "s" : ""} · ${currentNights} Nights · ${selectedTier}`;
+    function calc() {
+      const diff = Math.round((new Date(document.getElementById("co").value) - new Date(document.getElementById("ci").value)) / 86400000);
+      nights = isNaN(diff) || diff < 1 ? 1 : diff;
+      let addons = 0;
+      document.querySelectorAll(".addon:checked").forEach(cb => addons += Number(cb.dataset.price));
+      total = ((rate * nights) + addons) * pax;
+      const formatted = "PKR " + total.toLocaleString("en-PK");
+      const meta = `${pax} Pax · ${nights} Nights · ${tier}`;
+      document.getElementById("nightsBadge").textContent = nights + (nights === 1 ? " Night" : " Nights");
+      document.getElementById("funnelTotal").textContent = formatted;
+      document.getElementById("funnelMeta").textContent = meta;
+      document.getElementById("cardTotal").textContent = formatted;
+      document.getElementById("cardMeta").textContent = meta;
     }
 
     function sendWhatsApp() {
       const addons = [];
-      document.querySelectorAll(".addon-cb:checked").forEach(cb => addons.push(cb.value));
+      document.querySelectorAll(".addon:checked").forEach(cb => addons.push(cb.value));
       const msg =
-`Assalam o Alaikum, I want to lock a Ramadan 2027 Umrah inquiry:
-- Check-in: ${ciInput.value}
-- Check-out: ${coInput.value} (${currentNights} nights)
-- Passengers: ${selectedPax}
-- Package: ${selectedTier}
+`Assalam o Alaikum, Ramadan 2027 Umrah Inquiry:
+- Dates: ${document.getElementById("ci").value} to ${document.getElementById("co").value} (${nights} nights)
+- Passengers: ${pax}
+- Tier: ${tier}
 - Add-ons: ${addons.length ? addons.join(", ") : "None"}
-- Estimated Total: PKR ${currentTotal.toLocaleString("en-PK")}`;
-
+- Estimate: PKR ${total.toLocaleString("en-PK")}`;
       window.open("https://wa.me/923132532407?text=" + encodeURIComponent(msg), "_blank");
     }
 
     function saveContact() {
-      const vcard =
-`BEGIN:VCARD
-VERSION:3.0
-FN:Al-Haram Travels (Umrah Desk)
-ORG:Al-Haram Travels
-TEL;TYPE=CELL:+923132532407
-ADR:;;North Nazimabad;Karachi;;Pakistan
-END:VCARD`;
+      const vcard = "BEGIN:VCARD\nVERSION:3.0\nFN:Al-Haram Travels\nTEL;TYPE=CELL:+923132532407\nEND:VCARD";
       const blob = new Blob([vcard], { type: "text/vcard" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = "Al-Haram-Travels-Umrah.vcf";
-      a.click();
+      a.href = url; a.download = "Al-Haram-Travels.vcf"; a.click();
       URL.revokeObjectURL(url);
     }
 
-    calculateTotal();
+    calc();
   </script>
 </body>
 </html>
